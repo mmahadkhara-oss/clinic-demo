@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Ambreen Mansoor — Skin & Aesthetic Clinic Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --gold: #C8A96A;
+    --gold-light: #E8D5A8;
+    --dark: #1A1510;
+    --mid: #4A3F32;
+    --muted: #8A7D6E;
+    --rose: #E8C4B8;
+    --sage: #A8B89A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,106,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--dark);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--dark); color: var(--cream);
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 6rem;
+    position: relative;
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.2rem; line-height: 1.1; font-weight: 300;
+    color: var(--dark); margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.95rem; line-height: 1.8; color: var(--muted);
+    max-width: 420px; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: 1rem 2.2rem; border-radius: 2px;
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: all 0.2s; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--dark); }
+  .btn-wa {
+    background: #25D366; color: white;
+    padding: 1rem 2rem; border-radius: 2px;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-wa:hover { opacity: 0.88; }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem; border-top: 1px solid rgba(200,169,106,0.3);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 500; color: var(--dark);
+    display: block; line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem; display: block;
+  }
+  .hero-right {
+    background: var(--dark);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #2A1F15 0%, #1A1510 60%, #3D2B1A 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: radial-gradient(circle at 2px 2px, var(--gold) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  .hero-card {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,169,106,0.25);
+    border-radius: 4px; padding: 2.5rem;
+    max-width: 340px; text-align: center;
+  }
+  .doctor-initial {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 500; color: var(--dark);
+    margin: 0 auto 1.2rem;
+  }
+  .doctor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--cream); font-weight: 400; margin-bottom: 0.3rem;
+  }
+  .doctor-title { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .doctor-qual { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 0.5rem; }
+  .hero-badges {
+    display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.8rem; text-align: left;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.8rem; color: rgba(255,255,255,0.7);
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  .services { padding: 7rem 6rem; background: var(--warm-white); }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); display: block; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--dark);
+    line-height: 1.2;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: rgba(200,169,106,0.2);
+    border: 1px solid rgba(200,169,106,0.2);
+  }
+  .service-card {
+    background: var(--warm-white); padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .service-card:hover::after { width: 100%; }
+  .service-icon {
+    width: 42px; height: 42px; margin-bottom: 1.2rem;
+    border: 1px solid rgba(200,169,106,0.4); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 500; color: var(--dark);
+    margin-bottom: 0.6rem;
+  }
+  .service-desc { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+
+  /* ── WHY ── */
+  .why { padding: 7rem 6rem; background: var(--dark); }
+  .why .section-title { color: var(--cream); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+  .why-text p { font-size: 0.95rem; line-height: 1.9; color: rgba(255,255,255,0.55); margin-bottom: 1.5rem; }
+  .why-points { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .why-point {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.2rem; border: 1px solid rgba(200,169,106,0.15);
+    border-radius: 2px;
+  }
+  .why-point-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--gold); font-weight: 300;
+    line-height: 1; flex-shrink: 0; min-width: 32px;
+  }
+  .why-point-title { font-size: 0.88rem; font-weight: 500; color: var(--cream); margin-bottom: 0.3rem; }
+  .why-point-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  .reviews { padding: 7rem 6rem; background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .review-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(200,169,106,0.2);
+    border-radius: 4px; padding: 2rem;
+  }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text { font-size: 0.85rem; line-height: 1.8; color: var(--mid); margin-bottom: 1.2rem; font-style: italic; }
+  .reviewer { font-size: 0.78rem; font-weight: 500; color: var(--dark); letter-spacing: 0.05em; }
+  .review-badge {
+    display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(200,169,106,0.4);
+    padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.3rem;
+  }
+
+  /* ── BOOK ── */
+  .book { padding: 7rem 6rem; background: var(--warm-white); }
+  .book-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .book-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--dark); line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .book-title em { font-style: italic; color: var(--gold); }
+  .book-sub { font-size: 0.9rem; line-height: 1.8; color: var(--muted); margin-bottom: 2rem; }
+  .book-options { display: flex; flex-direction: column; gap: 1rem; }
+  .book-option {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(200,169,106,0.3); border-radius: 2px;
+    text-decoration: none; color: var(--dark);
+    transition: all 0.2s; font-size: 0.88rem; font-weight: 500;
+  }
+  .book-option:hover { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+  .book-option:hover .book-opt-icon { color: var(--gold); }
+  .book-opt-icon { font-size: 1.3rem; }
+  .book-opt-label { font-size: 0.68rem; color: var(--muted); display: block; margin-top: 0.1rem; font-weight: 400; }
+  .book-option:hover .book-opt-label { color: rgba(255,255,255,0.5); }
+  .map-placeholder {
+    background: var(--dark);
+    border-radius: 4px; padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid rgba(200,169,106,0.2);
+  }
+  .map-pin { font-size: 2.5rem; margin-bottom: 1rem; }
+  .map-addr {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .map-area { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .map-hours { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .map-hour { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+  .map-hour span { color: rgba(255,255,255,0.7); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); padding: 3rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(200,169,106,0.15);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--cream); font-weight: 400;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  .footer-powered {
+    font-size: 0.72rem; color: rgba(255,255,255,0.25); letter-spacing: 0.08em;
+  }
+  .footer-powered strong { color: var(--gold); }
+
+  /* ── FLOATING WA ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: #25D366; color: white;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+
+  /* ── DEMO BANNER ── */
+  .demo-banner {
+    background: var(--gold); color: var(--dark);
+    text-align: center; padding: 0.6rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; position: relative; z-index: 101;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  ✦ Demo Website by MK Dev — mkdev.pk | +92 XXX XXXXXXX ✦
+</div>
+
+<nav>
+  <div class="nav-logo">Dr. Ambreen <span>Mansoor</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book">Location</a></li>
+  </ul>
+  <a href="https://wa.me/923332627556" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag fade-up">Dermatologist & Aesthetic Physician — Karachi</p>
+    <h1 class="hero-title fade-up">
+      Expert Care<br>for <em>Healthy,</em><br>Radiant Skin
+    </h1>
+    <p class="hero-sub fade-up">
+      Trusted by over 500 patients in North Nazimabad. Specialising in medical dermatology, laser treatments, CO₂ laser, and advanced aesthetic procedures.
+    </p>
+    <div class="hero-actions fade-up">
+      <a href="https://wa.me/923332627556" class="btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="tel:+923332627556" class="btn-primary">📞 Call Now</a>
+    </div>
+    <div class="hero-stats fade-up">
+      <div>
+        <span class="stat-num">500+</span>
+        <span class="stat-lbl">Happy Patients</span>
+      </div>
+      <div>
+        <span class="stat-num">4.7★</span>
+        <span class="stat-lbl">Google Rating</span>
+      </div>
+      <div>
+        <span class="stat-num">15+</span>
+        <span class="stat-lbl">Years Experience</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-card">
+      <div class="doctor-initial">AM</div>
+      <div class="doctor-name">Dr. Ambreen Mansoor</div>
+      <div class="doctor-title">Consultant Dermatologist</div>
+      <div class="doctor-qual">MBBS · Specialist Dermatology</div>
+      <div class="hero-badges">
+        <div class="badge"><div class="badge-dot"></div>CO₂ Laser Specialist</div>
+        <div class="badge"><div class="badge-dot"></div>Medical & Aesthetic Dermatology</div>
+        <div class="badge"><div class="badge-dot"></div>North Nazimabad, Karachi</div>
+        <div class="badge"><div class="badge-dot"></div>Mon–Sat, 3:00 PM – 6:00 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-tag">What We Treat</span>
+    <h2 class="section-title">Our Treatments & Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💆</div>
+      <div class="service-name">CO₂ Laser Treatment</div>
+      <p class="service-desc">Advanced fractional CO₂ laser for skin resurfacing, scar reduction, and rejuvenation with proven results.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Acne & Scar Removal</div>
+      <p class="service-desc">Targeted medical treatment for active acne, post-acne marks, and deep scarring using the latest protocols.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">HydraFacial & Peels</div>
+      <p class="service-desc">BB glow, baby glow, chemical peels, and hydrating facials for instantly refreshed, glowing skin.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💉</div>
+      <div class="service-name">PRP & Mesotherapy</div>
+      <p class="service-desc">Platelet-rich plasma therapy for hair loss, skin tightening, and overall skin health restoration.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <div class="service-name">Skin Diseases</div>
+      <p class="service-desc">Expert diagnosis and treatment of eczema, psoriasis, fungal infections, allergies, and all skin conditions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💫</div>
+      <div class="service-name">Pigmentation Treatment</div>
+      <p class="service-desc">Effective solutions for melasma, dark spots, uneven skin tone, and hyperpigmentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="about">
+  <div class="section-header">
+    <span class="section-tag" style="color:var(--gold)">Why Choose Us</span>
+    <h2 class="section-title">Trusted by Hundreds<br>of Karachi Patients</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-text">
+      <p>Dr. Ambreen Mansoor has been delivering exceptional dermatological care from her North Nazimabad clinic for over a decade. With a strong focus on accurate diagnosis, evidence-based treatment, and genuine patient care, she has built a loyal patient base of 500+ satisfied patients.</p>
+      <p>Every consultation receives full attention — no rushed visits, no unnecessary products. Just honest, effective skin treatment tailored to your specific needs.</p>
+    </div>
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-point-num">01</div>
+        <div>
+          <div class="why-point-title">Qualified Specialist</div>
+          <div class="why-point-desc">Fully qualified MBBS dermatologist with years of specialised experience in both medical and aesthetic dermatology.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-num">02</div>
+        <div>
+          <div class="why-point-title">No Unnecessary Treatments</div>
+          <div class="why-point-desc">Honest advice — only recommends what you actually need, never upsells or over-prescribes.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-num">03</div>
+        <div>
+          <div class="why-point-title">Proven Results</div>
+          <div class="why-point-desc">4.7★ rating on Google with 500+ verified patient reviews and consistent visible improvements.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header">
+    <span class="section-tag">Patient Stories</span>
+    <h2 class="section-title">What Our Patients Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Such a professional and kind dermatologist. She explained the root cause of my skin concern clearly and suggested proper treatment instead of unnecessary products. Highly recommended."</p>
+      <div class="reviewer">Saira K.</div>
+      <div class="review-badge">Verified Patient</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I had CO₂ laser done here and the results were up to my expectation. My overall experience has been really good. The staff is kind, the clinic is clean. I totally recommend!"</p>
+      <div class="reviewer">Fatima R.</div>
+      <div class="review-badge">Verified Patient</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Amazing skincare experience! The procedure was done so professionally. My skin feels super fresh, clean, and glowing. Staff is very kind and cooperative. Highly satisfied."</p>
+      <div class="reviewer">Nadia M.</div>
+      <div class="review-badge">Verified Patient</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="book-inner">
+    <div>
+      <h2 class="book-title">Book Your<br><em>Appointment</em><br>Today</h2>
+      <p class="book-sub">Consultations available Monday to Saturday, 3:00 PM to 6:00 PM. Walk-ins welcome — or contact us in advance to secure your slot.</p>
+      <div class="book-options">
+        <a href="https://wa.me/923332627556" class="book-option">
+          <span class="book-opt-icon">💬</span>
+          <div>
+            <div>WhatsApp Appointment</div>
+            <span class="book-opt-label">Fastest response — message us now</span>
+          </div>
+        </a>
+        <a href="tel:+923332627556" class="book-option">
+          <span class="book-opt-icon">📞</span>
+          <div>
+            <div>+92 333 2627556</div>
+            <span class="book-opt-label">Call directly to book</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <div class="map-addr">2nd Floor, 64-B, Block L</div>
+      <div class="map-area">North Nazimabad, Karachi</div>
+      <div class="map-hours">
+        <div class="map-hour">Monday – Saturday: <span>3:00 PM – 6:00 PM</span></div>
+        <div class="map-hour">Sunday: <span>Closed</span></div>
+        <div class="map-hour" style="margin-top:0.5rem; color:var(--gold)">Walk-ins Welcome</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dr. Ambreen <span>Mansoor</span> — Skin Clinic</div>
+  <div class="footer-note">© 2026 · North Nazimabad, Karachi · +92 333 2627556</div>
+  <div class="footer-powered">Website by <strong>MK Dev</strong></div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/923332627556" class="wa-float" title="Chat on WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
